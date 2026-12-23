@@ -1,0 +1,22 @@
+CADERNOS EM MARCHA | MAPA LPG
+Preparação para Google Earth Engine, 23/12/2026.
+
+Fonte financeira: arquivo CSV municipal da Lei Paulo Gustavo versionado no repositório público thiagojcatarino/MARCHA. SHA do arquivo: 96d3e163814f460ed85f53e16cc1615b80676522.
+https://github.com/thiagojcatarino/MARCHA/tree/main/data
+Fonte cartográfica: IBGE, malha municipal 2023; excluídas as duas áreas operacionais Lagoa dos Patos e Lagoa Mirim.
+https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2023/Brasil/
+Código municipal: API Localidades IBGE; chaves de seis dígitos ligadas ao prefixo único do geocódigo municipal oficial, mantendo os códigos de sete dígitos existentes. Confronto com UF, nomes e malha. 31 diferenças de nome são preservadas na coluna nome_fonte, principalmente grafia e mudanças toponímicas. Distrito Federal (código de origem 5300008, nome BRASILIA) é associado à unidade territorial equivalente de Brasília (5300108), identificado como DF_equiv; não equivale a afirmar que a natureza administrativa do DF seja municipal. Este tratamento é específico da visualização e deve ser reconciliado com a amostra analítica da monografia antes de publicação.
+
+10.930 linhas com duas modalidades de recurso por cada um dos 5.465 códigos de origem. Agregação por código de origem em reais, somando valores em centavos, ano de pagamento 2023.
+pct_disp = 100 * valor utilizado / (valor transferido + rendimento)
+pct_trans = 100 * valor utilizado / valor transferido
+As duas razões não são equivalentes. pct_trans pode superar 100% com rendimentos.
+Ausência de registro não é zero de utilização; 105 unidades da malha não aparecem na fonte versionada (status sem_dado).
+Resultado: 5.570 geocódigos distintos, 5.465 com dados e 105 sem registro. Todos os 5.465 códigos tiveram correspondência espacial; 0 geometrias inválidas após simplificação. Total transferido R$ 1.840.605.331,09; utilizado R$ 1.805.950.890,40. Valores referem-se apenas ao arquivo versionado, não à totalidade nacional necessariamente. A data de atualização/extração do painel não foi verificada; 2023 refere-se ao pagamento.
+Malha simplificada com tolerância 0,003 graus, exportada a WGS84. Indicada para visualização, não para cálculo de áreas ou sobreposições. Não confundir o mapa descritivo com inferência causal.
+
+Arquivos:
+MARCHA_LPG_2023_GEE.zip — shapefile de polígonos, com dados agregados.
+MARCHA_LPG_2023_EarthEngine.js — protótipo de interface interativa. Necessita upload do ZIP como Table para o projeto e validação de execução no Earth Engine.
+
+Versão publicada no site: protótipo HTML/SVG de visualização, com as mesmas observações financeiras e malha submetida a simplificação adicional de 0,015 graus para navegação no navegador. Não depende da API Earth Engine; integração Earth Engine em desenvolvimento. Os dados são distribuídos em partes JSON em data/mapa-lpg/; a ordem das colunas é: geocódigo, município, UF/código UF, status, transferido, rendimentos, utilizado, saldo, pct_disp, pct_trans e caminho SVG. A geometria foi projetada aproximadamente em coordenadas de tela, sem finalidade de medição espacial.
