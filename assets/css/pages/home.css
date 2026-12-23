@@ -411,12 +411,15 @@
 
 
 /* Enquadramento consistente ao chegar pelos endereços do menu. */
-#pesquisa,
 #acervo,
 #curadoria,
 #publicacoes,
 #marcha2026 {
   scroll-margin-top: -3rem;
+}
+
+#pesquisa {
+  scroll-margin-top: 1rem;
 }
 
 #publicacao-principal {

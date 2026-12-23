@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfdfc">
+  <meta name="description" content="Protótipo de mapa interativo da utilização dos recursos da Lei Paulo Gustavo nos municípios brasileiros.">
+  <title>Mapa da Lei Paulo Gustavo · museu marcha</title>
+  <link rel="stylesheet" href="../assets/css/base/style.css">
+  <link rel="stylesheet" href="../assets/css/components/menu.css?v=20261027-menu3">
+  <link rel="stylesheet" href="../assets/css/pages/home.css?v=20261223-marcha1">
+  <link rel="stylesheet" href="../assets/css/pages/interior.css">
+  <link rel="stylesheet" href="../assets/css/pages/mapa.css?v=20261223">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="editorial-index" id="editorialIndex" aria-label="Índice editorial" aria-hidden="true">
+    <div class="editorial-index-header"><button class="close-button" id="closeButton" aria-label="Fechar menu">×</button></div>
+    <nav class="editorial-navigation" aria-label="Seções do museu marcha">
+      <a href="../index.html#pesquisa">Pesquisa</a>
+      <a href="../acervo.html">Acervo</a>
+      <a href="../curadoria.html">Curadoria</a>
+      <button class="editorial-publications-toggle" id="publicationsToggle" type="button" aria-expanded="false" aria-controls="publicationNavigation">Publicações</button>
+    </nav>
+    <nav class="editorial-publication-subnavigation" id="publicationNavigation" aria-label="Publicações" hidden>
+      <button class="editorial-publication-back" id="publicationBack" type="button">← Voltar ao menu</button>
+      <a href="../pesquisa/marcha-2026.html">MARCHA 2026</a>
+      <a href="../pesquisa/lei-paulo-gustavo.html">Lei Paulo Gustavo</a>
+      <a href="../publicacoes/cadernos-em-marcha.html">Cadernos em Marcha</a>
+    </nav>
+    <div class="editorial-divider"></div>
+    <section class="featured-publication" aria-label="Primeiro programa de pesquisa">
+      <p class="featured-label">Primeiro programa de pesquisa</p>
+      <a href="../pesquisa/marcha-2026.html">Marcha Lenta para<br>Pés Desbravadores</a>
+    </section>
+    <nav class="secondary-navigation" aria-label="Informações">
+      <a href="../index.html#instituicao">Sobre</a>
+      <a href="../index.html#contato">Contato</a>
+    </nav>
+  </div>
+  <div id="pageWrapper">
+    <header class="site-header"><nav class="site-nav" aria-label="Navegação principal"><a href="../index.html" class="site-logo">museu marcha</a><button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="editorialIndex">Menu</button></nav></header>
+    <main id="conteudo" class="interior-content">
+      <header class="interior-hero">
+        <p class="section-eyebrow">CADERNOS EM MARCHA · CADERNO 01 · DADOS E TERRITÓRIO</p>
+        <h1>Lei Paulo Gustavo<br><em>em mapa.</em></h1>
+        <p class="interior-standfirst">Explore a utilização municipal dos recursos culturais pagos em 2023. Selecione uma unidade territorial para conhecer os valores e os indicadores.</p>
+        <p class="map-prototype">Protótipo de visualização com dados reais. Esta versão roda no navegador; a integração com o Google Earth Engine está em desenvolvimento.</p>
+      </header>
+      <section class="interior-section" aria-labelledby="mapa-heading">
+        <div class="section-label"><span>MAPA INTERATIVO</span><span>BRASIL · PAGAMENTOS 2023</span></div>
+        <h2 id="mapa-heading">Territórios e recursos.</h2>
+        <p id="map-status" class="map-status" aria-live="polite">Carregando a base municipal…</p>
+        <div class="map-frame">
+          <div class="map-panel">
+            <div class="map-toolbar" aria-label="Controles do mapa">
+              <div><button id="map-in" type="button" aria-label="Aproximar">+</button> <button id="map-out" type="button" aria-label="Afastar">−</button></div>
+              <button id="map-reset" type="button">Visão nacional</button>
+            </div>
+            <svg id="mapa-lpg" viewBox="0 0 900 850" role="img" aria-label="Mapa dos municípios brasileiros coloridos por percentual de utilização dos recursos"></svg>
+            <div id="mapa-legenda" class="map-legend" aria-label="Legenda"></div>
+            <p class="map-caption">Clique no mapa ou use a busca para selecionar um município. Geometrias simplificadas para visualização.</p>
+          </div>
+          <div class="map-controls">
+            <label for="indicador-lpg">Indicador</label>
+            <select id="indicador-lpg"><option value="pct_disp">Utilização / (transferência + rendimentos)</option><option value="pct_trans">Utilização / transferência original</option></select>
+            <label for="uf-lpg">Estado</label><select id="uf-lpg"><option value="">Todas as UFs</option></select>
+            <label for="busca-lpg">Município ou código IBGE</label><input id="busca-lpg" type="search" placeholder="Ex.: Rio de Janeiro" autocomplete="off">
+            <div id="resultados-lpg" class="map-result" aria-live="polite"></div>
+            <section class="map-detail" aria-live="polite" aria-label="Detalhes da seleção"><h3 id="nome-municipio">Selecione um município</h3><p id="cod-municipio"></p><div id="dados-municipio"></div></section>
+          </div>
+        </div>
+      </section>
+      <section class="interior-section" aria-labelledby="metodo-mapa">
+        <div class="section-label"><span>FONTES E LIMITES</span><span>VISUALIZAÇÃO DESCRITIVA</span></div>
+        <h2 id="metodo-mapa">Como ler o mapa.</h2>
+        <p>O mapa agrega as duas modalidades de recursos do arquivo municipal da Lei Paulo Gustavo versionado no repositório MARCHA. Os pagamentos ocorreram em 2023. A data de extração do painel não foi confirmada; os valores representam a cópia versionada, não um painel em tempo real.</p>
+        <p>As razões exibidas são o valor utilizado dividido pelo valor transferido somado aos rendimentos e o valor utilizado dividido apenas pelo valor original transferido (esta última pode superar 100%). A ausência de registro em 105 unidades da malha não equivale a zero de utilização. O DF é apresentado pela unidade territorial equivalente de Brasília, e estes dados descritivos não devem ser confundidos com a amostra dos modelos da monografia, nem interpretados como evidência causal.</p>
+        <p>A malha municipal do IBGE de 2023 foi simplificada para exibição. <a class="text-link" href="https://github.com/thiagojcatarino/MARCHA/tree/main/data">Arquivo de dados da pesquisa ↗</a> · <a class="text-link" href="https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2023/Brasil/">Malha IBGE ↗</a></p>
+        <a class="text-link" href="../DOC/mapa-lpg-metodologia.txt">Notas técnicas do protótipo ↗</a>
+      </section>
+      <nav class="page-pagination" aria-label="Páginas relacionadas"><a href="marcha-caderno-1.html">← Caderno 1</a><a href="cadernos-em-marcha.html">Cadernos em Marcha →</a></nav>
+    </main>
+    <footer class="site-footer"><span>© museu marcha · 2026</span><a href="../index.html">VOLTAR AO INÍCIO ↑</a></footer>
+  </div>
+  <script src="../assets/js/menu.js?v=20261027-menu3"></script>
+  <script src="../assets/js/mapa-lpg.js?v=20261223"></script>
+</body>
+</html>

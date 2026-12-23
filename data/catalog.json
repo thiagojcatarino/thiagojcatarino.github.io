@@ -7,24 +7,30 @@
       "type": "research_edition",
       "title": "Marcha Lenta para Pés Desbravadores",
       "year": 2019,
-      "status": "Acervo em organização",
-      "summary": "Primeiro período registrado no percurso da pesquisa. A descrição e os materiais serão vinculados após revisão do acervo.",
+      "status": "Artes Cênicas",
+      "summary": "Na formação em Artes Cênicas da PUC-Rio, a MARCHA inicia uma investigação sobre corpo negro, utilidade e permanência colonial, tendo a prática artística como ponto de partida.",
       "relations": [
         "mlpd-2022",
         "mlpd-2026"
-      ]
+      ],
+      "subtitle": "O corpo em cena"
     },
     {
       "id": "mlpd-2022",
       "type": "research_edition",
       "title": "Marcha Lenta para Pés Desbravadores",
       "year": 2022,
-      "status": "Acervo em organização",
-      "summary": "Segundo período registrado no percurso da pesquisa. A descrição e os materiais serão vinculados após revisão do acervo.",
+      "status": "Dissertação · PUC-Rio",
+      "summary": "A investigação se desdobra no mestrado em Literatura, Cultura e Contemporaneidade da PUC-Rio. Os vissungos, a escrita de vozes negras e a mobilidade urbana aproximam a performance das ciências sociais e da economia.",
       "relations": [
         "mlpd-2019",
         "mlpd-2026"
-      ]
+      ],
+      "subtitle": "O corpo como documento",
+      "href": "https://www.maxwell.vrac.puc-rio.br/63126/63126.PDF",
+      "link_label": "Ler dissertação",
+      "aria_label": "Ler a dissertação Marcha Lenta para Pés Desbravadores na PUC-Rio",
+      "period": "2022–2023"
     },
     {
       "id": "mlpd-2026",
@@ -32,12 +38,25 @@
       "title": "Marcha Lenta para Pés Desbravadores",
       "year": 2026,
       "status": "GitHub",
-      "summary": "Etapa atual do percurso de pesquisa.",
+      "summary": "Na graduação em Economia, a pesquisa passa a examinar a implementação municipal da Lei Paulo Gustavo, articulando dados de orçamento público, trabalho, educação e política.",
       "relations": [
         "mlpd-2019",
         "mlpd-2022"
       ],
-      "href": "arquivo-digital.html"
+      "href": "arquivo-digital.html",
+      "subtitle": "Cultura como política pública",
+      "link_label": "GitHub",
+      "aria_label": "Abrir a apresentação do repositório MARCHA",
+      "extra_links": [
+        {
+          "label": "Ler o Caderno 1",
+          "href": "publicacoes/marcha-caderno-1.html"
+        },
+        {
+          "label": "Registro na PUC-Rio",
+          "href": "https://www.econ.puc-rio.br/monografia/?id=101701&tipo=7"
+        }
+      ]
     }
   ]
 }
