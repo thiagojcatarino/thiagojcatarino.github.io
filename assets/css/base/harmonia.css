@@ -162,3 +162,10 @@ input:focus-visible, select:focus-visible {
     .edition-list .edition-row { grid-template-columns: minmax(4.5rem,auto) minmax(0,1fr); }
     .edition-list .edition-description { overflow-wrap: break-word; }
 }
+
+/* Divisórias editoriais: mesmo cinza-claro das linhas entre telas. */
+.home-visual { --visual-rule: var(--color-border); }
+.home-visual-upper { border-bottom-color: var(--color-border); }
+.archive-repository, .marcha-home-archive, .findings-grid, .map-detail {
+    border-top: 1px solid var(--color-border);
+}
