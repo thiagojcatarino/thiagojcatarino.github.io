@@ -170,13 +170,25 @@ input:focus-visible, select:focus-visible {
     border-top: 1px solid var(--color-border);
 }
 
-/* Monograma fornecido pelo autor: somente o M de marcha na marca. */
-.site-logo .wordmark-marcha { white-space: nowrap; }
-.site-logo .wordmark-marcha img {
+
+/* Monograma do autor: iniciais de museu e marcha em proporção tipográfica. */
+.site-nav .site-logo { gap: .32em; }
+.site-logo .wordmark-museu, .site-logo .wordmark-marcha { white-space: nowrap; }
+.site-logo .wordmark-museu img, .site-logo .wordmark-marcha img {
     display: inline-block;
-    height: 1.24em;
+    height: .76em;
     width: auto;
-    vertical-align: -.22em;
+    vertical-align: -.015em;
     margin-right: .035em;
+    mix-blend-mode: multiply;
+}
+/* No título de apresentação, a inicial acompanha a altura das maiúsculas. */
+.home-title .hero-wordmark { white-space: nowrap; }
+.home-title .title-monogram {
+    display: inline-block;
+    height: .72em;
+    width: auto;
+    vertical-align: -.015em;
+    margin-right: .025em;
     mix-blend-mode: multiply;
 }
