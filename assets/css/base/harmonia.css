@@ -169,3 +169,14 @@ input:focus-visible, select:focus-visible {
 .archive-repository, .marcha-home-archive, .findings-grid, .map-detail {
     border-top: 1px solid var(--color-border);
 }
+
+/* Monograma fornecido pelo autor: somente o M de marcha na marca. */
+.site-logo .wordmark-marcha { white-space: nowrap; }
+.site-logo .wordmark-marcha img {
+    display: inline-block;
+    height: 1.24em;
+    width: auto;
+    vertical-align: -.22em;
+    margin-right: .035em;
+    mix-blend-mode: multiply;
+}
