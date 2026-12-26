@@ -1,0 +1,194 @@
+/* MARCHA — revisão conservadora 25.12.2026.
+   A estrutura, os títulos, as famílias tipográficas, as imagens e o fundo
+   original permanecem. Regras compartilhadas de alinhamento e legibilidade. */
+:root {
+    --header-height: 76px;
+    --editorial-gutter: max(4vw, calc((100% - var(--page-width)) / 2));
+}
+
+/* A marca já aprovada na home torna-se o mesmo cabeçalho em todas as páginas. */
+.site-nav {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    width: min(92%, var(--page-width));
+    height: var(--header-height);
+    align-items: center;
+}
+.site-nav .site-logo { grid-column: 2; justify-self: center; }
+.site-nav .menu-button { grid-column: 3; justify-self: end; min-height: 44px; }
+.site-nav .site-logo { display: inline-flex; align-items: center; min-height: 44px; }
+.site-header, #pageWrapper { background-color: var(--color-background); }
+.home-visual-board, .home-visual-map { background-color: transparent; }
+
+/* Reenquadramento dos destinos, abaixo do cabeçalho fixo. */
+#inicio, #apresentacao { scroll-margin-top: var(--header-height); }
+#pesquisa, #instituicao, #contato, #acervo, #curadoria, #publicacoes,
+#marcha2026, #publicacao-principal, #revista, #conteudo {
+    scroll-margin-top: calc(var(--header-height) + .75rem);
+}
+.hero-scroll { left: 50%; transform: translateX(-50%); }
+.hero-scroll:hover { transform: translate(-50%,4px); }
+
+/* O menu conserva a abertura editorial; os intervalos adaptam-se à altura da tela. */
+.editorial-index-header { margin-bottom: clamp(1.25rem, 7vh, 4.375rem); }
+.editorial-divider { margin-block: clamp(1.25rem, 6vh, 4rem); }
+.editorial-navigation a, .editorial-publications-toggle,
+.editorial-publication-subnavigation a {
+    line-height: 1.05;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+.editorial-publications-toggle { width: fit-content; }
+.editorial-navigation a[aria-current="page"],
+.editorial-publication-subnavigation a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: .035em;
+    text-underline-offset: .12em;
+}
+.secondary-navigation { align-items: baseline; gap: .7rem 1.6rem; }
+.secondary-navigation span {
+    color: var(--color-muted);
+    font: .88rem/1.5 var(--font-sans);
+}
+@media (max-height: 800px) and (min-width: 769px) {
+    .editorial-index { padding-block: clamp(1rem,3vh,2rem); }
+    .editorial-index-header { margin-bottom: 1.3rem; }
+    .editorial-divider { margin-block: 1.8rem; }
+    .editorial-navigation a, .editorial-publications-toggle,
+    .editorial-publication-subnavigation a { font-size: clamp(2.5rem,5.4vh,4rem); }
+    .featured-publication a { font-size: clamp(1.75rem,3.5vh,2.6rem); }
+}
+
+/* Hierarquia editorial: manter Georgia e a sans original; melhorar textos menores. */
+.section-label, .section-eyebrow, .publication-type {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    line-height: 1.5;
+}
+.section-label { flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; }
+.section-label > span:last-child { margin-left: auto; text-align: right; }
+.interior-hero h1 { line-height: 1.02; overflow-wrap: break-word; }
+.interior-section h2, .editorial-section h2, .institution-section h2 {
+    line-height: 1.03;
+    overflow-wrap: break-word;
+}
+.interior-standfirst { max-width: 50ch; }
+.interior-section > p + p { margin-top: .8rem; }
+.archive-item > span { font-size: .7rem; letter-spacing: .08em; line-height: 1.5; }
+.archive-item > p { font-size: .9rem; line-height: 1.7; }
+.archive-item .source-note { font-size: .79rem; }
+.finding > p:last-child { font-size: .96rem; }
+.edition-title { line-height: 1.3; }
+.edition-list .edition-description { font-size: .9rem; }
+.edition-list .edition-meta { font-size: .73rem; letter-spacing: .04em; line-height: 1.55; }
+.edition-list .edition-year { overflow-wrap: normal; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 901px) {
+    .edition-list .edition-row {
+        grid-template-columns: minmax(8rem,.48fr) minmax(0,1fr) minmax(0,1.28fr) minmax(8rem,.58fr);
+        align-items: start;
+    }
+    .edition-list .edition-year { font-size: clamp(1.18rem,1.5vw,1.45rem); padding-top: .15rem; }
+}
+@media (max-width: 900px) {
+    .edition-list .edition-year { font-size: 1.02rem; }
+}
+
+/* Ligações reconhecíveis em todas as páginas; o PDF recebe hierarquia própria. */
+.text-link, .publication-source,
+.marcha-research-page-link .text-link, .marcha-publication-copy .text-link {
+    display: inline-block;
+    margin-top: .45rem;
+    color: var(--color-accent);
+    font: .82rem/1.5 var(--font-sans);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+    border-bottom: 0;
+}
+.text-link:hover, .publication-source:hover { color: var(--color-text); }
+.edition-list .edition-meta .text-link { display: block; }
+.publication-download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .62rem 1rem;
+    border: 1px solid var(--color-text);
+    background: transparent;
+    color: var(--color-text);
+    font: 600 .82rem/1.4 var(--font-sans);
+}
+.publication-download:hover { background: var(--color-text); color: var(--color-background); }
+.publication-page-copy .publication-actions { align-items: baseline; }
+.publication-page-copy .publication-byline, .publication-note { font-size: .76rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Rodapé e paginação com as mesmas margens do eixo editorial. */
+.site-footer { padding-inline: var(--editorial-gutter); font-size: .72rem; flex-wrap: wrap; }
+.page-pagination { font-size: .76rem; letter-spacing: .025em; flex-wrap: wrap; align-items: baseline; }
+.page-pagination a:hover, .site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.archive-repository-page { min-height: calc(100svh - var(--header-height) - 3.5rem); }
+
+/* Branco original também na superfície do mapa. Os dados e a escala não mudam. */
+.map-panel, .map-panel svg, .map-detail, .map-prototype, .causal-note { background: transparent; }
+.map-controls { font-size: .88rem; }
+.map-legend, .map-caption, .map-status { font-size: .78rem; }
+.map-detail dl { font-size: .85rem; }
+.map-detail dd { overflow-wrap: anywhere; }
+
+/* Ajustes de leitura estreita, sem alterar a sequência das telas. */
+@media (max-width: 768px) {
+    .editorial-navigation a, .editorial-publications-toggle,
+    .editorial-publication-subnavigation a { font-size: clamp(2rem,8.5vw,3.2rem); }
+    .editorial-index-header { margin-bottom: 1.5rem; }
+    .editorial-divider { margin-block: 1.5rem; }
+    .section-label, .section-eyebrow { font-size: .69rem; }
+    .site-nav .site-logo, .site-nav .menu-button { font-size: .85rem; letter-spacing: .05em; }
+}
+@media (max-width: 430px) {
+    .home-title { font-size: clamp(2.5rem,11.8vw,3.6rem); overflow-wrap: break-word; }
+    .section-label > span:last-child { margin-left: 0; text-align: left; }
+    .section-label { flex-direction: column; align-items: flex-start; }
+    .site-footer { font-size: .69rem; }
+    .page-pagination { gap: .75rem; }
+    .edition-list .edition-row { grid-template-columns: minmax(4.5rem,auto) minmax(0,1fr); }
+    .edition-list .edition-description { overflow-wrap: break-word; }
+}
+
+/* Divisórias editoriais: mesmo cinza-claro das linhas entre telas. */
+.home-visual { --visual-rule: var(--color-border); }
+.home-visual-upper { border-bottom-color: var(--color-border); }
+.archive-repository, .marcha-home-archive, .findings-grid, .map-detail {
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* Monograma do autor: iniciais de museu e marcha em proporção tipográfica. */
+.site-nav .site-logo { gap: .32em; }
+.site-logo .wordmark-museu, .site-logo .wordmark-marcha { white-space: nowrap; }
+.site-logo .wordmark-museu img, .site-logo .wordmark-marcha img {
+    display: inline-block;
+    height: .76em;
+    width: auto;
+    vertical-align: -.015em;
+    margin-right: .035em;
+    mix-blend-mode: multiply;
+}
+/* No título de apresentação, a inicial acompanha a altura das maiúsculas. */
+.home-title .hero-wordmark { white-space: nowrap; }
+.home-title .title-monogram {
+    display: inline-block;
+    height: .72em;
+    width: auto;
+    vertical-align: -.015em;
+    margin-right: .025em;
+    mix-blend-mode: multiply;
+}

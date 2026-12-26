@@ -6,9 +6,13 @@
   <meta name="theme-color" content="#fdfdfc">
   <meta name="description" content="museu marcha — arquivo, pesquisa e curadoria sobre cultura brasileira.">
   <title>museu marcha</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/images/identidade/favicon-marcha.png">
+  <link rel="shortcut icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/css/base/style.css">
   <link rel="stylesheet" href="assets/css/components/menu.css?v=20261027-menu3">
   <link rel="stylesheet" href="assets/css/pages/home.css?v=20261223-marcha1">
+  <link rel="stylesheet" href="assets/css/pages/home-visual.css?v=20261225">
+  <link rel="stylesheet" href="assets/css/base/harmonia.css?v=20261225-v4">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -41,13 +45,73 @@
   <div id="pageWrapper">
     <header class="site-header">
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#inicio" class="site-logo">museu marcha</a>
+        <a href="#inicio" class="site-logo" aria-label="museu marcha"><span class="wordmark-museu"><img src="assets/images/identidade/m-marcha.png" alt="m" width="256" height="243">useu</span><span class="wordmark-marcha"><img src="assets/images/identidade/m-marcha.png" alt="m" width="256" height="243">archa</span></a>
         <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="editorialIndex">Menu</button>
       </nav>
     </header>
     <main id="conteudo">
-      <section class="home-hero" id="inicio" aria-labelledby="home-title">
-        <h1 class="home-title" id="home-title">Marcha Lenta para<br>Pés Desbravadores</h1>
+      <section class="home-visual" id="inicio" aria-label="Destaques do museu marcha">
+        <div class="home-visual-board">
+          <div class="home-visual-upper">
+            <article class="home-visual-feature">
+              <div class="home-visual-feature-copy">
+                <p class="home-visual-label">Em destaque / Performance</p>
+                <h2>Vou escurecer<br>sua família</h2>
+                <p class="home-visual-intro">Um corpo e a paisagem do poder. A cena junto ao Congresso Nacional convoca uma relação entre presença, território e memória.</p>
+                <a class="home-visual-link" href="assets/videos/IMG_2321-exposicao.m4v">Assistir à performance ↗</a>
+                <p class="home-visual-note">Vídeo já presente no acervo digital. Registro de Brasília; data e créditos a confirmar.</p>
+              </div>
+              <figure class="home-visual-feature-image">
+                <a href="assets/videos/IMG_2321-exposicao.m4v" aria-label="Assistir à performance Vou escurecer sua família">
+                  <img src="assets/images/acervo/vou-escurecer-sua-familia-fotograma.jpg" alt="Rosto em primeiro plano diante das torres do Congresso Nacional, em Brasília" width="1280" height="720" fetchpriority="high">
+                </a>
+                <figcaption class="home-visual-note">Fotograma do vídeo de exposição, em torno de 00:37. Crédito pendente.</figcaption>
+              </figure>
+            </article>
+            <article class="home-visual-archive">
+              <p class="home-visual-label">Imagem do Acervo</p>
+              <figure>
+                <img src="assets/images/acervo/bandeiras-marcha.svg" alt="Bandeiras brasileiras suspensas entre as fachadas de uma rua do Saara, no Centro do Rio de Janeiro" width="360" height="360">
+                <figcaption>
+                  <h2>Bandeiras</h2>
+                  <p class="home-visual-note">Fotografia: Thiago de Jesus Catarino.<br>Saara, Centro do Rio de Janeiro.<br>Ano a confirmar.</p>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+          <div class="home-visual-lower">
+            <article class="home-visual-entry">
+              <p class="home-visual-label">Pesquisa / Cultura e território</p>
+              <div class="home-visual-entry-content research-entry">
+                <a class="home-visual-map" href="publicacoes/mapa-lpg.html" aria-label="Explorar o mapa interativo da Lei Paulo Gustavo">
+                  <img src="assets/images/publicacoes/mapa-lpg-miniatura.webp" alt="Mapa municipal do Brasil com a utilização de recursos da Lei Paulo Gustavo" width="647" height="660">
+                </a>
+                <div class="home-visual-entry-copy">
+                  <h2>O território dos recursos da cultura</h2>
+                  <p>Explore a execução municipal da Lei Paulo Gustavo. Mapa construído com dados reais.</p>
+                  <a class="home-visual-link" href="publicacoes/mapa-lpg.html">Explorar o mapa ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="home-visual-entry publication-entry-visual">
+              <p class="home-visual-label">Publicações / Caderno 01</p>
+              <div class="home-visual-entry-content caderno-entry">
+                <a class="home-visual-cover" href="publicacoes/marcha-caderno-1.html" aria-label="Abrir o Caderno 01">
+                  <img src="assets/images/publicacoes/MARCHA_2026_Caderno_de_Pesquisa_Capa.png" alt="Capa do Caderno 01: Marcha Lenta para Pés Desbravadores" width="884" height="1162">
+                </a>
+                <div class="home-visual-entry-copy">
+                  <h2>Marcha Lenta para Pés Desbravadores</h2>
+                  <p>Emprego, renda e utilização dos recursos da cultura após a pandemia de COVID-19 no Brasil.</p>
+                  <a class="home-visual-link" href="publicacoes/marcha-caderno-1.html">Abrir caderno ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <a class="hero-scroll home-visual-scroll" href="#apresentacao" aria-label="Continue para a apresentação do museu">↓</a>
+      </section>
+      <section class="home-hero" id="apresentacao" aria-labelledby="home-title">
+        <h1 class="home-title" id="home-title" aria-label="Marcha Lenta para Pés Desbravadores"><span class="hero-wordmark"><img src="assets/images/identidade/m-marcha.png" alt="M" class="title-monogram" width="256" height="243">archa</span> <span class="hero-wordmark"><img src="assets/images/identidade/l-marcha.svg" alt="L" class="title-monogram" width="75" height="104">enta</span> para<br><span class="hero-wordmark"><img src="assets/images/identidade/p-marcha.svg" alt="P" class="title-monogram" width="81" height="104">és</span> <span class="hero-wordmark"><img src="assets/images/identidade/d-marcha.svg" alt="D" class="title-monogram" width="91" height="104">e</span>sbravadores</h1>
         <p class="home-manifesto">Arte, dados e pesquisa para imaginar<br>o Brasil contemporâneo.</p>
         <a class="hero-scroll" href="#pesquisa" aria-label="Continue para a pesquisa">↓</a>
       </section>
